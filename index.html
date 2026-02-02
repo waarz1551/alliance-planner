@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Cronograma Semanal</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- html2canvas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar / Editor Panel -->
+        <aside class="editor-panel">
+            <header class="editor-header">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h1>Configurações</h1>
+                    <select id="languageSelect"
+                        style="padding: 5px; border-radius: 5px; border: 1px solid #ccc; font-family: inherit;">
+                        <option value="pt">PT-BR</option>
+                        <option value="en">EN-US</option>
+                    </select>
+                </div>
+                <p id="editorSubtitle">Personalize sua cartilha semanal</p>
+            </header>
+
+            <div class="editor-content">
+                <!-- Global Settings -->
+                <section class="control-group">
+                    <h2>Cabeçalho</h2>
+                    <div class="input-group">
+                        <label>Nome da Aliança</label>
+                        <input type="text" id="allianceNameInput" placeholder="Ex: P2P" value="P2P">
+                    </div>
+                    <div class="input-group">
+                        <label>Título do Cronograma</label>
+                        <textarea id="scheduleTitleInput" rows="3"
+                            style="width:100%; padding:10px; border-radius:8px; border:1px solid var(--border-color); font-family:inherit;">WEEKLY SCHEDULE | CRONOGRAMA SEMANAL
+每周时间表 | LỊCH TRÌNH HÀNG TUẦN</textarea>
+                    </div>
+                </section>
+
+                <hr>
+
+                <!-- Theme Selection -->
+                <section class="control-group">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <h2 id="themesTitle" style="margin:0;">Estilos</h2>
+                        <button id="toggleAdvancedColors" class="btn-text"
+                            style="font-size: 0.75rem; color: var(--primary-color);">Avançado <i
+                                class="fa-solid fa-sliders"></i></button>
+                    </div>
+
+                    <div class="theme-row" id="themeGrid">
+                        <!-- Themes will be generated here -->
+                    </div>
+
+                    <!-- Advanced Panel -->
+                    <div id="advancedColorsPanel" class="advanced-panel" style="display: none;">
+                        <h3 id="customizeColorsSub">Personalizar Cores</h3>
+                        <div class="color-grid">
+                            <div class="input-group">
+                                <label>Cor Nome da Aliança</label>
+                                <input type="color" data-var="--primary-color">
+                            </div>
+                            <div class="input-group">
+                                <label>Cor do Título</label>
+                                <input type="color" data-var="--title-color">
+                            </div>
+                            <div class="input-group">
+                                <label>Fundo do Topo</label>
+                                <input type="color" data-var="--header-bg">
+                            </div>
+                            <div class="input-group">
+                                <label>Borda do Dia</label>
+                                <input type="color" data-var="--day-border">
+                            </div>
+                            <div class="input-group">
+                                <label>Fundo Data</label>
+                                <input type="color" data-var="--day-header-bg">
+                            </div>
+                            <div class="input-group">
+                                <label>Texto Data</label>
+                                <input type="color" data-var="--day-header-text">
+                            </div>
+                            <div class="input-group">
+                                <label>Fundo Atv.</label>
+                                <input type="color" data-var="--activity-bg">
+                            </div>
+                            <div class="input-group">
+                                <label>Borda Atv.</label>
+                                <input type="color" data-var="--activity-border">
+                            </div>
+                            <div class="input-group">
+                                <label>Barra Topo</label>
+                                <input type="color" data-var="--header-decoration-bg">
+                            </div>
+                            <div class="input-group">
+                                <label>Estrela/Estrelas</label>
+                                <input type="color" data-var="--badge-color">
+                            </div>
+                        </div>
+                        <button id="saveCustomThemeBtn" class="btn-secondary"
+                            style="margin-top: 10px; width: 100%;">Salvar Novo Tema</button>
+                    </div>
+                </section>
+
+                <hr>
+
+                <!-- Daily Activities Editors -->
+                <section class="control-group">
+                    <h2>Atividades Diárias</h2>
+                    <div class="days-accordion" id="daysAccordion">
+                        <!-- Will be populated by JS -->
+                    </div>
+                </section>
+            </div>
+
+            <footer class="editor-footer">
+                <button id="downloadBtn" class="btn-primary">
+                    <i class="fa-solid fa-download"></i> Baixar Imagem
+                </button>
+                <div style="text-align: center; margin-top: 15px; font-size: 0.95rem; color: #636e72;">
+                    Created by <strong style="color: #2d3436;">WaarZ #1551</strong>
+                </div>
+            </footer>
+        </aside>
+
+        <!-- Preview Area -->
+        <main class="preview-area">
+            <div class="canvas-wrapper">
+                <!-- The actual downloadable content -->
+                <div id="scheduleCanvas" class="schedule-canvas">
+
+                    <!-- Decorative Header Bar -->
+                    <div class="header-decoration"></div>
+
+                    <!-- Header Content -->
+                    <header class="schedule-header">
+                        <div class="alliance-branding">
+                            <h1 id="allianceNameDisplay">P2P</h1>
+                        </div>
+                        <div class="schedule-title">
+                            <h2 id="scheduleTitleDisplay" style="white-space: pre-line;">WEEKLY SCHEDULE | CRONOGRAMA
+                                SEMANAL
+                                每周时间表 | LỊCH TRÌNH HÀNG TUẦN</h2>
+                        </div>
+                    </header>
+
+                    <!-- Main Grid -->
+                    <div class="schedule-grid" id="scheduleGrid">
+                        <!-- Days will be generated here -->
+                    </div>
+
+                    <!-- Branding Footer (Optional) -->
+                    <div class="schedule-footer">
+                        <p>Generated by Alliance Planner</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

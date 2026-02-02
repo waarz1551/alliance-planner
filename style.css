@@ -1,0 +1,536 @@
+:root {
+    --primary-color: #ff6b6b;
+    --primary-gradient: linear-gradient(45deg, #ff6b6b, #ff9f43);
+    --title-color: #2d3436;
+    --header-decoration-bg: linear-gradient(90deg, #ff6b6b, #ff9f43, #feca57, #ff6b6b);
+    --header-bg: #fff0f0;
+    --day-border: #2d3436;
+    --day-header-bg: #ffffff;
+    --day-header-text: #2d3436;
+    --activity-bg: #fdfdfd;
+    --activity-border: #f0f0f0;
+    --badge-color: #fdcb6e;
+
+    --bg-color: #f7f9fb;
+    --text-color: #2d3436;
+    --card-bg: #ffffff;
+    --border-color: #e0e0e0;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.1);
+
+    /* Font */
+    --font-main: 'Outfit', sans-serif;
+}
+
+/* Theme Seletor UI */
+.theme-row {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 8px;
+}
+
+.theme-opt {
+    flex: 0 0 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid #ddd;
+    box-sizing: border-box;
+    overflow: hidden;
+    transition: all 0.2s;
+}
+
+.theme-opt:hover {
+    transform: scale(1.05);
+}
+
+.theme-opt.active {
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.theme-preview {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.theme-preview span {
+    flex: 1;
+    height: 100%;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* App Container */
+.app-container {
+    display: flex;
+    height: 100%;
+}
+
+/* Editor Panel (Left) */
+.editor-panel {
+    width: 400px;
+    background: white;
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.02);
+}
+
+.editor-header {
+    padding: 24px;
+    background: white;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.editor-header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.editor-header p {
+    font-size: 0.9rem;
+    color: #636e72;
+}
+
+.editor-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+}
+
+.control-group {
+    margin-bottom: 24px;
+}
+
+.control-group h2 {
+    font-size: 1rem;
+    margin-bottom: 16px;
+    color: var(--text-color);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+}
+
+.input-group {
+    margin-bottom: 16px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #636e72;
+}
+
+.input-group input[type="text"],
+.input-group input[type="time"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-main);
+    transition: all 0.2s;
+}
+
+.input-group input:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+}
+
+.editor-footer {
+    padding: 24px;
+    border-top: 1px solid var(--border-color);
+    background: white;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--primary-color), #ff8e8e);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+}
+
+/* Accordion Styles */
+.day-editor {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.day-header {
+    padding: 12px 16px;
+    background: #fdfdfd;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    user-select: none;
+}
+
+.day-header:hover {
+    background: #f8f8f8;
+}
+
+.day-body {
+    padding: 16px;
+    display: none;
+    background: white;
+    border-top: 1px solid var(--border-color);
+}
+
+.day-editor.active .day-body {
+    display: block;
+}
+
+.activity-item {
+    background: #f9f9f9;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    border: 1px solid #eee;
+}
+
+.activity-item h4 {
+    font-size: 0.8rem;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+/* UI adjustments */
+.btn-text {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.advanced-panel {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 10px;
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.advanced-panel h3 {
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    color: #636e72;
+}
+
+.color-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.color-grid .input-group {
+    margin-bottom: 8px;
+}
+
+.color-grid label {
+    font-size: 0.75rem;
+    margin-bottom: 4px;
+}
+
+.color-grid input[type="color"] {
+    width: 100%;
+    height: 30px;
+    padding: 2px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-secondary {
+    padding: 8px;
+    background: white;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* Preview Area */
+.preview-area {
+    flex: 1;
+    background-color: #eef2f5;
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow-y: auto;
+    position: relative;
+    background-image: radial-gradient(#dce1e6 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* THE CANVAS (Source of Truth for Export) */
+.schedule-canvas {
+    width: 600px;
+    min-height: 960px;
+    background: white;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: visible;
+    /* CRITICAL: Allow badges to pop out globally if needed */
+}
+
+/* Canvas Internal Styling */
+.header-decoration {
+    height: 8px;
+    background: var(--header-decoration-bg);
+    width: 100%;
+}
+
+.schedule-header {
+    background: var(--header-bg);
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 2px solid var(--primary-color);
+    position: relative;
+}
+
+.alliance-branding h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    line-height: 1;
+}
+
+.schedule-title h2 {
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--title-color);
+}
+
+.schedule-title .subtitle {
+    font-size: 0.8rem;
+    color: #636e72;
+    font-weight: 400;
+    margin-top: 4px;
+}
+
+/* Grid Layout for Days */
+.schedule-grid {
+    padding: 30px;
+    /* More padding to avoid edge clipping */
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    flex: 1;
+}
+
+/* Day Card Styling */
+.day-card {
+    border: 2px solid var(--day-border);
+    border-radius: 20px;
+    background: white;
+    overflow: visible;
+    /* ALLOW POP OUT */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+}
+
+.day-card-header {
+    padding: 10px 16px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+    border-bottom: 1px solid #eee;
+    background: var(--day-header-bg);
+    color: var(--day-header-text);
+    border-top-left-radius: 18px;
+    border-top-right-radius: 18px;
+}
+
+.day-content {
+    padding: 15px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    min-height: 100px;
+    position: relative;
+    flex-wrap: wrap;
+}
+
+/* Rendered Activity Item */
+.rendered-activity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--activity-bg);
+    border-radius: 12px;
+    padding: 8px;
+    border: 1px solid var(--activity-border);
+    flex: 1;
+    min-width: 200px;
+    position: relative;
+}
+
+.activity-img-container {
+    width: 64px;
+    height: 64px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #ffeaa7;
+    flex-shrink: 0;
+    background-color: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.activity-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.activity-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.activity-name {
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: #2d3436;
+}
+
+.activity-time {
+    font-size: 0.85rem;
+    background: #2d3436;
+    color: white;
+    padding: 2px 10px;
+    border-radius: 4px;
+    align-self: flex-start;
+    font-weight: 700;
+}
+
+/* Secret Badge on Day Card - TOP LEFT */
+.day-secret-badge {
+    position: absolute;
+    top: -18px;
+    left: -12px;
+    background: var(--badge-color);
+    border: 3px solid white;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    color: white;
+    font-size: 22px;
+    z-index: 100;
+    transform: rotate(-10deg);
+}
+
+.is-secret-day {
+    border: 2px solid var(--badge-color);
+    box-shadow: 0 0 15px rgba(253, 203, 110, 0.2);
+}
+
+/* Footer */
+.schedule-footer {
+    padding: 20px;
+    text-align: center;
+    font-size: 0.9rem;
+    /* Increased base size */
+    color: #b2bec3;
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.credits-line {
+    font-weight: 700;
+    color: #2d3436;
+    font-size: 1.1rem;
+    /* Distinctly larger font for credits */
+    letter-spacing: -0.5px;
+}
